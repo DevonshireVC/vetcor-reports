@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Why Behind the Numbers — Exam-Room Transcript Evidence</title>
+<style>
+  :root{
+    --accepted:#2ca14a; --deferred:#f0b429; --declined:#7d1128;
+    --neutral:#44607a;
+    --ink:#1c2126; --ink2:#4a5560; --ink3:#77828c;
+    --surface:#fcfcfb; --panel:#ffffff; --rule:#e3e1dc; --track:#f0efec;
+    --guess:#f6f4ef;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Georgia,'Times New Roman',serif;background:var(--surface);color:var(--ink);
+       -webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .sans{font-family:'Helvetica Neue',Arial,sans-serif}
+  .page{max-width:880px;margin:0 auto;padding:44px 40px 32px}
+
+  header{border-bottom:3px solid var(--ink);padding-bottom:20px;margin-bottom:8px}
+  .kicker{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.14em;
+          text-transform:uppercase;color:var(--ink3);margin-bottom:10px}
+  h1{font-size:31px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+  .deck{font-size:16px;color:var(--ink2);margin-top:10px;line-height:1.5;max-width:640px}
+
+  .panel{padding:30px 0 26px;border-bottom:1px solid var(--rule)}
+  .panel:last-of-type{border-bottom:none}
+  .pnum{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;letter-spacing:.12em;
+        text-transform:uppercase;color:var(--ink3);margin-bottom:6px}
+  h2{font-size:22px;line-height:1.25;font-weight:700;margin-bottom:14px;max-width:660px}
+
+  .wvw{display:flex;gap:14px;margin-bottom:18px;font-family:'Helvetica Neue',Arial,sans-serif}
+  .wvw>div{flex:1;padding:10px 14px;font-size:12.5px;line-height:1.5;border-radius:4px}
+  .wvw .guess{background:var(--guess);color:var(--ink2);border-left:3px solid var(--rule)}
+  .wvw .answer{background:#f0f7f1;color:var(--ink);border-left:3px solid var(--accepted)}
+  .wvw b{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;
+         color:var(--ink3);margin-bottom:4px;font-weight:600}
+
+  .chart{margin:6px 0 4px}
+  .track{background:var(--track);border-radius:4px;position:relative;overflow:hidden}
+
+  /* Panel 1 — stacked count bar */
+  .stack{display:flex;height:58px;border-radius:4px;overflow:hidden;gap:2px;background:var(--surface)}
+  .seg{position:relative;display:flex;align-items:center;justify-content:center}
+  .seg.acc{background:var(--accepted)}
+  .seg.def{background:var(--deferred)}
+  .seg.dec{background:var(--declined);
+    background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 4px,transparent 4px 9px)}
+  .seg .inlbl{font-family:'Helvetica Neue',Arial,sans-serif;font-weight:700;font-size:15px}
+  .seg.acc .inlbl,.seg.def .inlbl{color:#15230f}
+  .legend{display:flex;flex-wrap:wrap;gap:20px;margin-top:12px;font-family:'Helvetica Neue',Arial,sans-serif;font-size:12.5px;color:var(--ink2)}
+  .legend .sw{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:7px;vertical-align:-2px}
+  .legend .sw.dec{background:var(--declined);
+    background-image:repeating-linear-gradient(45deg,rgba(255,255,255,.28) 0 2px,transparent 2px 5px)}
+  .legend b{color:var(--ink)}
+
+  /* Panels 2 & 3 — labeled horizontal bars */
+  .rows{display:grid;gap:14px}
+  .row{display:grid;grid-template-columns:250px 1fr;gap:14px;align-items:center;
+       font-family:'Helvetica Neue',Arial,sans-serif}
+  .rlbl{font-size:13px;color:var(--ink);line-height:1.35;text-align:right}
+  .rlbl small{display:block;color:var(--ink3);font-size:11.5px}
+  .bar{height:26px;border-radius:4px;position:relative}
+  .bar .fill{height:100%;border-radius:4px;position:relative}
+  .val{position:absolute;left:calc(100% + 9px);top:50%;transform:translateY(-50%);
+       font-size:13px;font-weight:700;color:var(--ink);white-space:nowrap}
+  .fill .val{left:calc(100% + 9px)}
+
+  .scalenote{font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;color:var(--ink3);
+             margin-top:10px;font-style:normal}
+
+  .says{margin-top:16px;padding:13px 16px;background:var(--guess);border-radius:4px;
+        font-size:14px;line-height:1.55;color:var(--ink)}
+  .says b{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;letter-spacing:.1em;
+          text-transform:uppercase;color:var(--ink3);display:block;margin-bottom:5px;font-weight:600}
+
+  .bottom{margin-top:26px;padding:20px 22px;background:var(--ink);color:#f4f2ee;border-radius:5px}
+  .bottom b{font-family:'Helvetica Neue',Arial,sans-serif;font-size:10.5px;letter-spacing:.12em;
+            text-transform:uppercase;color:#b8c0c8;display:block;margin-bottom:8px}
+  .bottom p{font-size:15.5px;line-height:1.6}
+
+  footer{margin-top:22px;padding-top:14px;border-top:1px solid var(--rule);
+         font-family:'Helvetica Neue',Arial,sans-serif;font-size:11px;line-height:1.6;color:var(--ink3)}
+
+  /* tooltips */
+  [data-tip]{cursor:default}
+  #tip{position:fixed;z-index:10;background:var(--ink);color:#f4f2ee;padding:7px 11px;border-radius:4px;
+       font-family:'Helvetica Neue',Arial,sans-serif;font-size:12px;line-height:1.45;pointer-events:none;
+       opacity:0;transition:opacity .12s;max-width:260px}
+  @media print{
+    .page{padding:0}
+    #tip{display:none}
+    .panel{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div id="tip"></div>
+<div class="page">
+
+<header>
+  <div class="kicker">Devonshire Veterinary Clinic &middot; Exam-Room Transcript Evidence &middot; 27 Jul 2026</div>
+  <h1>The financials tell you what happened.<br>The transcripts tell you why.</h1>
+  <p class="deck">Every recommendation made in 61 recorded exam visits was scored from the room audio — 242 recommendations in all. Three findings, each with a specific move attached.</p>
+</header>
+
+<!-- ================= PANEL 1 ================= -->
+<section class="panel">
+  <div class="pnum">Finding 1 of 3</div>
+  <h2>Clients almost never say no. They say &ldquo;later&rdquo; — and deferrals outnumber refusals nearly 3&nbsp;to&nbsp;1.</h2>
+
+  <div class="chart">
+    <div class="stack" role="img" aria-label="242 recommendations: 200 accepted, 31 deferred, 11 declined">
+      <div class="seg acc" style="width:82.6%" data-tip="Accepted: 200 of 242 recommendations (82.6%)"><span class="inlbl">200 accepted</span></div>
+      <div class="seg def" style="width:12.8%" data-tip="Deferred: 31 of 242 recommendations (12.8%)"><span class="inlbl">31</span></div>
+      <div class="seg dec" style="width:4.5%" data-tip="Declined: 11 of 242 recommendations (4.5%)"></div>
+    </div>
+    <div class="legend">
+      <span><span class="sw" style="background:var(--accepted)"></span><b>Accepted</b> — 200 of 242 (82.6%)</span>
+      <span><span class="sw" style="background:var(--deferred)"></span><b>Deferred</b> — 31 of 242 (12.8%)</span>
+      <span><span class="sw dec"></span><b>Declined</b> — 11 of 242 (4.5%)</span>
+    </div>
+    <div class="scalenote">Bar length encodes count of recommendations; all 242 evaluated recommendations shown.</div>
+  </div>
+
+  <div class="says"><b>The opportunity</b>
+    That's 31 pets whose doctor said they needed something — and whose owner said &ldquo;not today.&rdquo; Right now, nobody makes sure &ldquo;later&rdquo; ever arrives. A scheduled follow-up call isn't selling; it's continuity of care for a recommendation the client has already heard and already trusts.
+  </div>
+</section>
+
+<!-- ================= PANEL 2 ================= -->
+<section class="panel">
+  <div class="pnum">Finding 2 of 3</div>
+  <h2>Most recommendations that didn't happen were never actually decided. 23 of the 42 drew no concern at all.</h2>
+
+  <div class="chart">
+    <div class="rows">
+      <div class="row">
+        <div class="rlbl">No concern ever raised<small>the conversation just moved on</small></div>
+        <div class="bar track" data-tip="23 of the 42 recommendations that didn't go ahead (55%) drew no client concern">
+          <div class="fill" style="width:54.8%;background:var(--deferred)"><span class="val">23 of 42</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="rlbl">Client raised a concern<small>price, timing, or hesitation voiced</small></div>
+        <div class="bar track" data-tip="19 of the 42 recommendations that didn't go ahead (45%) involved a voiced concern">
+          <div class="fill" style="width:45.2%;background:var(--neutral)"><span class="val">19 of 42</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="scalenote">Bar length encodes count, fixed axis 0–42 (all recommendations that didn't go ahead).</div>
+  </div>
+
+  <div class="says"><b>The opportunity</b>
+    In most of these visits there was no pushback at all — the recommendation was raised once and the conversation moved on. Bringing every recommendation to a clear yes, a no, or a date is a courtesy to the client, not pressure: leaving it open isn't gentleness, it's how needed care quietly falls through the cracks. One checkout habit reaches all 42 of these.
+  </div>
+</section>
+
+<!-- ================= PANEL 3 ================= -->
+<section class="panel">
+  <div class="pnum">Finding 3 of 3</div>
+  <h2>Price isn't the wall it looks like: when a cost concern was talked through, 60% still said yes.</h2>
+
+  <div class="chart">
+    <div class="rows">
+      <div class="row">
+        <div class="rlbl">All recommendations<small>acceptance rate</small></div>
+        <div class="bar track" data-tip="200 of 242 recommendations accepted (82.6%)">
+          <div class="fill" style="width:82.6%;background:var(--accepted)"><span class="val">82.6%</span></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="rlbl">After a cost concern was talked through<small>acceptance rate</small></div>
+        <div class="bar track" data-tip="18 of 30 answered cost concerns still chose the care (60%)">
+          <div class="fill" style="width:60%;background:var(--accepted)"><span class="val">60% &nbsp;<span style="font-weight:400;color:var(--ink3)">(18 of 30)</span></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="scalenote">Bar length encodes acceptance rate, fixed axis 0–100%. Bases differ: 242 recommendations vs 30 answered cost concerns.</div>
+  </div>
+
+  <div class="says"><b>The opportunity</b>
+    Every one of the 30 cost concerns got a response, and 3 in 5 of those clients chose the care anyway. Clients want help thinking through cost — having that conversation openly is part of serving them, and avoiding it doesn't protect the relationship. The doctors can engage on cost with a clear conscience and better odds than they'd guess.
+  </div>
+</section>
+
+<div class="bottom">
+  <b>What this adds up to</b>
+  <p>Three habits, all finishing conversations the doctors have already started: follow up on deferred recommendations, bring every recommendation to a decision or a date, and talk through cost openly. The financial upside is real — but each of these is first a medicine move: more pets getting the care their own doctor already said they needed. That's a change every doctor can stand behind, and each habit is measurable on the next batch of recordings.</p>
+</div>
+
+<footer>
+  <strong>Method &amp; honesty notes.</strong> Source: one batch of exam-room recordings from Devonshire Veterinary Clinic — 61 evaluated visits, 242 scored recommendations (a floor; three evaluations were truncated). Each recommendation was scored from the transcript for outcome, client concerns, and responses. This is a mechanism study of one recording batch, not a random sample of a reporting period — read the rates as how the exam room behaves, not as a measurement of any month. Figures will tighten as recordings accumulate.
+</footer>
+
+</div>
+<script>
+  const tip = document.getElementById('tip');
+  document.querySelectorAll('[data-tip]').forEach(el => {
+    el.addEventListener('mousemove', e => {
+      tip.textContent = el.getAttribute('data-tip');
+      tip.style.opacity = 1;
+      const pad = 14;
+      let x = e.clientX + pad, y = e.clientY + pad;
+      const r = tip.getBoundingClientRect();
+      if (x + r.width > window.innerWidth - 8) x = e.clientX - r.width - pad;
+      if (y + r.height > window.innerHeight - 8) y = e.clientY - r.height - pad;
+      tip.style.left = x + 'px'; tip.style.top = y + 'px';
+    });
+    el.addEventListener('mouseleave', () => { tip.style.opacity = 0; });
+  });
+</script>
+</body>
+</html>
